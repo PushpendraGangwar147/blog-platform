@@ -1,0 +1,33 @@
+<% layout('layouts/boilerplate') %>
+
+<div class="article-container">
+
+  <h1 class="article-title"><%= blog.title %></h1>
+
+  <hr>
+
+  <div class="article-content">
+    <%= blog.content %>
+  </div>
+
+  <div class="card-actions" style="margin-top:30px;">
+
+    <a class="read-btn" href="/blogs">← Back to Blogs</a>
+
+    <% if(currentUser && blog.author && blog.author.toString() === currentUser.toString()) { %>
+
+      <div class="owner-actions">
+
+        <a class="edit-btn" href="/blogs/<%= blog._id %>/edit">Edit</a>
+
+        <form action="/blogs/<%= blog._id %>?_method=DELETE" method="POST">
+          <button class="delete-btn" type="submit">Delete</button>
+        </form>
+
+      </div>
+
+    <% } %>
+
+  </div>
+
+</div>

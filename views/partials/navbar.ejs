@@ -1,0 +1,19 @@
+<nav class="navbar">
+  <a href="/blogs" class="logo">BlogApp</a>
+
+  <div class="nav-links">
+
+    <% if(currentUser){ %>
+
+      <a href="/blogs/new">New Blog</a>
+      <a href="/logout">Logout</a>
+
+    <% } else { %>
+
+      <a href="/login">Login</a>
+      <a href="/register">Register</a>
+
+    <% } %>
+
+  </div>
+</nav>

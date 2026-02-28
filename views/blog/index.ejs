@@ -1,0 +1,58 @@
+<% layout('layouts/boilerplate') %>
+
+<h1 class="page-title">All Blogs</h1>
+
+<div class="blogs-container">
+
+  <% if(blogs.length === 0){ %>
+
+    <div class="empty-state">
+      <h2>No Blogs Found</h2>
+      <p>Create your first blog to get started.</p>
+      <a class="read-btn" href="/blogs/new">Create Blog</a>
+    </div>
+
+  <% } else { %>
+
+    <% blogs.forEach(blog => { %>
+
+      <div class="blog-card">
+
+        <!-- TITLE -->
+        <h2><%= blog.title %></h2>
+
+        <!-- CONTENT PREVIEW -->
+        <p>
+          <%= blog.content.substring(0,120) %>...
+        </p>
+
+        <!-- ACTIONS ROW -->
+        <div class="card-actions">
+
+          <!-- READ BUTTON -->
+          <a class="read-btn" href="/blogs/<%= blog._id %>">Read More</a>
+
+          <!-- OWNER ACTIONS -->
+          <% if(currentUser && blog.author && blog.author.toString() === currentUser.toString()) { %>
+
+            <div class="owner-actions">
+
+              <a class="edit-btn" href="/blogs/<%= blog._id %>/edit">Edit</a>
+
+              <form action="/blogs/<%= blog._id %>?_method=DELETE" method="POST">
+                <button class="delete-btn" type="submit">Delete</button>
+              </form>
+
+            </div>
+
+          <% } %>
+
+        </div>
+
+      </div>
+
+    <% }) %>
+
+  <% } %>
+
+</div>
